@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-
 * {
   margin: 0;
   padding: 0;
@@ -22,7 +22,11 @@
   --white: #fff;
   --ink: #0e0e0e;
   --accent: #e67d43;
-  --pad: 40px;
+  --pad: 42px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -32,86 +36,134 @@ body {
   font-weight: 300;
 }
 
-/* ---------- NAVIGATION ---------- */
+/* ---------- FIXED SIDEBAR ---------- */
 
-nav {
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 27%;
+  height: 100vh;
+  padding: var(--pad);
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-  padding: 24px var(--pad);
+  z-index: 10;
+  background: var(--white);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 .n-logo {
-  font-size: 11px;
-  letter-spacing: .18em;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  letter-spacing: .16em;
   text-transform: uppercase;
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
-  transition: .2s;
+  transition: color .2s ease;
 }
 
 .n-logo:hover {
   color: var(--accent);
 }
 
+.identity-description {
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,.45);
+}
+
 .n-links {
   display: flex;
-  gap: 40px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 45px;
 }
 
 .n-link {
-  font-size: 11px;
-  letter-spacing: .18em;
+  font-size: 10px;
+  letter-spacing: .15em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
   opacity: .45;
-  transition: .2s;
+  transition: .2s ease;
 }
 
-.n-link:hover {
+.n-link:hover,
+.n-link.active {
   opacity: 1;
   color: var(--accent);
 }
 
-/* ---------- PROJECT GRID ---------- */
-
-.story {
-  max-width: 1600px;
-  margin: auto;
-  padding: 55px var(--pad) 120px;
+.sidebar-bottom {
+  font-size: 9px;
+  letter-spacing: .12em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: rgba(0,0,0,.35);
 }
 
-.project-grid {
+/* ---------- MAIN PROJECT AREA ---------- */
+
+.main {
+  margin-left: 27%;
+  width: 73%;
+  padding: var(--pad) var(--pad) 100px 0;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(0,0,0,.15);
+}
+
+.section-title,
+.project-count {
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,.45);
+}
+
+/* ---------- PROJECT ROWS ---------- */
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.project {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 65px;
-}
-
-/* ---------- PROJECT FRAME ---------- */
-
-.frame {
-  min-width: 0;
-}
-
-.frame a {
-  display: block;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(0,0,0,.12);
   text-decoration: none;
   color: inherit;
 }
 
-/* ---------- PROJECT IMAGES ---------- */
-
-.image-wrap {
+.project-image {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #f4f2ef;
 }
 
-.frame img {
+.project-image img {
   display: block;
   width: 100%;
   height: 100%;
@@ -119,345 +171,376 @@ nav {
   transition: transform .7s ease, filter .5s ease;
 }
 
-.frame a:hover img {
-  transform: scale(1.035);
-  filter: brightness(.88);
+.project:hover .project-image img {
+  transform: scale(1.025);
+  filter: brightness(.92);
 }
 
-/* ---------- PROJECT CAPTIONS ---------- */
+/* ---------- PROJECT DETAILS ---------- */
 
-.caption {
-  padding-top: 15px;
+.project-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding-right: 10px;
+}
+
+.project-number {
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: rgba(0,0,0,.35);
 }
 
 .project-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 11px;
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(22px, 2.2vw, 34px);
   font-weight: 400;
-  letter-spacing: .09em;
-  line-height: 1.7;
-  text-transform: uppercase;
+  line-height: 1.15;
   color: var(--ink);
   transition: color .3s ease;
 }
 
 .project-description {
-  margin-top: 4px;
-  font-family: 'Inter', sans-serif;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 300;
-  letter-spacing: .08em;
-  line-height: 1.7;
+  letter-spacing: .09em;
+  line-height: 1.8;
   text-transform: uppercase;
-  color: rgba(0,0,0,.43);
+  color: rgba(0,0,0,.45);
 }
 
-.frame a:hover .project-title {
+.project-link {
+  display: inline-block;
+  margin-top: 17px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(0,0,0,.35);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color .3s ease, border-color .3s ease;
+}
+
+.project:hover .project-title,
+.project:hover .project-link {
   color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ---------- TABLET ---------- */
 
-@media (max-width: 1100px) {
-
+@media (max-width: 1000px) {
   :root {
     --pad: 28px;
   }
 
-  .project-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 20px;
-    row-gap: 50px;
+  .sidebar {
+    width: 30%;
   }
 
+  .main {
+    margin-left: 30%;
+    width: 70%;
+  }
+
+  .project {
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .project-title {
+    font-size: 25px;
+  }
 }
 
 /* ---------- MOBILE ---------- */
 
 @media (max-width: 650px) {
-
   :root {
-    --pad: 18px;
+    --pad: 20px;
   }
 
-  nav {
-    padding: 22px var(--pad);
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 24px var(--pad);
+    display: block;
+    border-bottom: 1px solid rgba(0,0,0,.12);
+  }
+
+  .identity {
+    gap: 8px;
+  }
+
+  .identity-description {
+    font-size: 9px;
   }
 
   .n-links {
-    gap: 17px;
+    flex-direction: row;
+    gap: 24px;
+    margin-top: 25px;
   }
 
-  .n-logo,
   .n-link {
     font-size: 9px;
-    letter-spacing: .12em;
   }
 
-  .story {
-    padding: 35px var(--pad) 80px;
+  .sidebar-bottom {
+    display: none;
   }
 
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 13px;
-    row-gap: 38px;
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 30px var(--pad) 70px;
   }
 
-  .image-wrap {
-    aspect-ratio: 4 / 5;
+  .project-header {
+    margin-bottom: 0;
   }
 
-  .caption {
-    padding-top: 10px;
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 22px 0 27px;
+  }
+
+  .project-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-info {
+    gap: 7px;
   }
 
   .project-title {
-    font-size: 9px;
-    letter-spacing: .06em;
-    line-height: 1.6;
+    font-size: 28px;
   }
 
-  .project-description {
-    font-size: 8px;
-    letter-spacing: .04em;
-    line-height: 1.6;
-    margin-top: 3px;
+  .project-link {
+    margin-top: 8px;
   }
-
 }
-
-/* ---------- SMALL MOBILE ---------- */
-
-@media (max-width: 360px) {
-
-  .n-links {
-    gap: 11px;
-  }
-
-  .n-logo,
-  .n-link {
-    font-size: 8px;
-  }
-
-  .project-title {
-    font-size: 8px;
-  }
-
-  .project-description {
-    font-size: 7px;
-  }
-
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- LEFT SIDEBAR -->
 
-<nav>
-  <a href="https://mayaterzi.com" class="n-logo">Maya Terzi</a>
+<aside class="sidebar">
 
-  <div class="n-links">
-    <a href="https://mayaterzi.com/projects" class="n-link">Projects</a>
-    <a href="https://mayaterzi.com/maya" class="n-link">About</a>
-    <a href="https://mayaterzi.com/connect" class="n-link">Connect</a>
-  </div>
-</nav>
+  <div>
+    <div class="identity">
+      <a href="https://mayaterzi.com" class="n-logo">
+        Maya Terzi
+      </a>
 
-
-<!-- PROJECT GRID -->
-
-<section class="story">
-
-<div class="project-grid">
-
-  <!-- 01 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/aegean-summer">
-      <div class="image-wrap">
-        <img src="Book.png" alt="Aegean Summer — Photography and graphic design">
+      <div class="identity-description">
+        Visual Creative<br>
+        Designer / Art Director
       </div>
-      <div class="caption">
-        <div class="project-title">01 — Aegean Summer</div>
+    </div>
+
+    <nav class="n-links">
+      <a href="https://mayaterzi.com/projects" class="n-link active">Projects</a>
+      <a href="https://mayaterzi.com/maya" class="n-link">About</a>
+      <a href="https://mayaterzi.com/connect" class="n-link">Connect</a>
+    </nav>
+  </div>
+
+  <div class="sidebar-bottom">
+    Boston / Everywhere<br>
+    © Maya Terzi 2026
+  </div>
+
+</aside>
+
+
+<!-- PROJECTS -->
+
+<main class="main">
+
+  <div class="project-header">
+    <div class="section-title">Selected Projects</div>
+    <div class="project-count">2022 — 2026</div>
+  </div>
+
+  <div class="project-list">
+
+    <a href="https://mayaterzi.com/projects/aegean-summer" class="project">
+      <div class="project-image">
+        <img src="Book.png" alt="Aegean Summer photography and graphic design">
+      </div>
+      <div class="project-info">
+        <div class="project-number">01</div>
+        <div class="project-title">Aegean Summer</div>
         <div class="project-description">Photo Direction / Graphic Design</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 02 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/ps3">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/ps3" class="project">
+      <div class="project-image">
         <img src="PS3.png" alt="Preston Settles Basketball Tournament">
       </div>
-      <div class="caption">
-        <div class="project-title">02 — Preston Settles Basketball Tournament</div>
-        <div class="project-description">Operations / Merch</div>
+      <div class="project-info">
+        <div class="project-number">02</div>
+        <div class="project-title">Preston Settles Basketball Tournament</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 03 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/photo">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/photo" class="project">
+      <div class="project-image">
         <img src="Photo.png" alt="Photography and video projects">
       </div>
-      <div class="caption">
-        <div class="project-title">03 — Photo & Video</div>
-        <div class="project-description">Direction / Editing</div>
+      <div class="project-info">
+        <div class="project-number">03</div>
+        <div class="project-title">Photo & Video</div>
+        <div class="project-description">Photo Direction / Editing</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 04 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/between">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/between" class="project">
+      <div class="project-image">
         <img src="Between.png" alt="Between Sand and Sea fashion campaign">
       </div>
-      <div class="caption">
-        <div class="project-title">04 — Between Sand and Sea</div>
-        <div class="project-description">Fashion Design / Campaign </div>
+      <div class="project-info">
+        <div class="project-number">04</div>
+        <div class="project-title">Between Sand and Sea</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 05 -->
-  <div class="frame">
-    <a href="https://thewalkthru.blog/">
-      <div class="image-wrap">
+    <a href="https://thewalkthru.blog/" class="project">
+      <div class="project-image">
         <img src="Walk.png" alt="The Walk Thru editorial publication">
       </div>
-      <div class="caption">
-        <div class="project-title">05 — The Walk Thru</div>
-        <div class="project-description">Editorial / Fashion Blog</div>
+      <div class="project-info">
+        <div class="project-number">05</div>
+        <div class="project-title">The Walk Thru</div>
+        <div class="project-description">Editorial / Art Directior</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 06 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/bloom">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/bloom" class="project">
+      <div class="project-image">
         <img src="Bloom.png" alt="Ashes to Bloom runway fashion design">
       </div>
-      <div class="caption">
-        <div class="project-title">06 — Ashes to Bloom</div>
-        <div class="project-description">Runway Fashion Design</div>
+      <div class="project-info">
+        <div class="project-number">06</div>
+        <div class="project-title">Ashes to Bloom</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 07 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/caspian">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/caspian" class="project">
+      <div class="project-image">
         <img src="Caspian.png" alt="Morning on the Caspian fashion campaign">
       </div>
-      <div class="caption">
-        <div class="project-title">07 — Morning on the Caspian</div>
-        <div class="project-description">Fashion Design / Campaign </div>
+      <div class="project-info">
+        <div class="project-number">07</div>
+        <div class="project-title">Morning on the Caspian</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 08 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/love">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/love" class="project">
+      <div class="project-image">
         <img src="Love.png" alt="Love Unity fashion campaign">
       </div>
-      <div class="caption">
-        <div class="project-title">08 — Love; Unity</div>
-        <div class="project-description">Fashion Design / Campaign</div>
+      <div class="project-info">
+        <div class="project-number">08</div>
+        <div class="project-title">Love; Unity</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 09 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/under">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/under" class="project">
+      <div class="project-image">
         <img src="Under.png" alt="Under the Apricot Tree fashion campaign">
       </div>
-      <div class="caption">
-        <div class="project-title">09 — Under the Apricot Tree</div>
-        <div class="project-description">Fashion Design / Campaign</div>
+      <div class="project-info">
+        <div class="project-number">09</div>
+        <div class="project-title">Under the Apricot Tree</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 10 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/packaging">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/packaging" class="project">
+      <div class="project-image">
         <img src="Packaging.png" alt="Packaging design and product design">
       </div>
-      <div class="caption">
-        <div class="project-title">10 — Packaging Design</div>
+      <div class="project-info">
+        <div class="project-number">10</div>
+        <div class="project-title">Packaging Design</div>
         <div class="project-description">UX / Product Design</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 11 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/generational">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/generational" class="project">
+      <div class="project-image">
         <img src="Generational.png" alt="Generational Wealth fashion campaign">
       </div>
-      <div class="caption">
-        <div class="project-title">11 — Generational Wealth</div>
-        <div class="project-description">Fashion Design / Campaign</div>
+      <div class="project-info">
+        <div class="project-number">11</div>
+        <div class="project-title">Generational Wealth</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 12 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/ivy">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/ivy" class="project">
+      <div class="project-image">
         <img src="Ivy.png" alt="Black Ivy Fashion Show">
       </div>
-      <div class="caption">
-        <div class="project-title">12 — Black Ivy Fashion Show</div>
-        <div class="project-description">Production / Runway Design</div>
+      <div class="project-info">
+        <div class="project-number">12</div>
+        <div class="project-title">Black Ivy Fashion Show</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 13 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/dreams">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/dreams" class="project">
+      <div class="project-image">
         <img src="Dreams.png" alt="Dreams Money Can Buy fashion campaign">
       </div>
-      <div class="caption">
-        <div class="project-title">13 — Dreams Money Can Buy</div>
-        <div class="project-description">Fashion Design / Campaign</div>
+      <div class="project-info">
+        <div class="project-number">13</div>
+        <div class="project-title">Dreams Money Can Buy</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-  <!-- 14 -->
-  <div class="frame">
-    <a href="https://mayaterzi.com/projects/wealthy">
-      <div class="image-wrap">
+    <a href="https://mayaterzi.com/projects/wealthy" class="project">
+      <div class="project-image">
         <img src="Wealth.png" alt="Wealthy Minds fashion campaign">
       </div>
-      <div class="caption">
-        <div class="project-title">14 — Wealthy Minds</div>
-        <div class="project-description">Fashion Design / Campaign</div>
+      <div class="project-info">
+        <div class="project-number">14</div>
+        <div class="project-title">Wealthy Minds</div>
+        <div class="project-description">Designer / Art Director</div>
+        <div class="project-link">View Project ↗</div>
       </div>
     </a>
-  </div>
 
-</div>
-</section>
+  </div>
+</main>
 
 </body>
 </html>
