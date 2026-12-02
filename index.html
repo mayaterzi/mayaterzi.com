@@ -1,13 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Projects — Maya Terzi</title>
-
 <link rel="icon" type="image/png" href="favicon.png">
-
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
@@ -22,11 +20,10 @@
   --ink: #0e0e0e;
   --accent: #e67d43;
   --sidebar-width: 230px;
+  --gallery-gap: 6px;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--white);
@@ -35,8 +32,7 @@ body {
   font-weight: 300;
 }
 
-/* ---------- SIDEBAR ---------- */
-
+/* SIDEBAR */
 .sidebar {
   position: fixed;
   top: 0;
@@ -79,7 +75,7 @@ body {
   text-decoration: none;
   color: var(--ink);
   opacity: .45;
-  transition: .25s ease;
+  transition: opacity .25s ease, color .25s ease;
 }
 
 .sidebar-nav a:hover,
@@ -96,24 +92,14 @@ body {
   color: rgba(0,0,0,.45);
 }
 
-/* Reduce The Walk Thru hero image size */
-#the-walk-thru .project-media img {
-  width: 60%;
-  max-width: 520px;
-  height: auto;
-  object-fit: contain;
-}
-  
-/* ---------- MAIN CONTENT ---------- */
-
+/* MAIN CONTENT */
 main {
   margin-left: var(--sidebar-width);
   padding: 75px 7% 100px;
   max-width: 1800px;
 }
 
-/* ---------- PROJECT SECTIONS ---------- */
-
+/* PROJECT SECTIONS */
 .project {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -122,9 +108,7 @@ main {
   margin-bottom: 200px;
 }
 
-.project:last-child {
-  margin-bottom: 100px;
-}
+.project:last-child { margin-bottom: 100px; }
 
 .project-info {
   position: sticky;
@@ -155,9 +139,7 @@ main {
   transition: color .3s ease;
 }
 
-.project-title a:hover {
-  color: var(--accent);
-}
+.project-title a:hover { color: var(--accent); }
 
 .project-season {
   margin-top: 17px;
@@ -167,41 +149,41 @@ main {
   color: rgba(0,0,0,.45);
 }
 
-/* ---------- PROJECT MEDIA ---------- */
-
+/* PROJECT MEDIA */
 .project-media {
   width: 100%;
   min-width: 0;
 }
 
-/* ---------- 4:5 HERO IMAGE GRID ---------- */
-
-.hero-grid {
+/* TWO-COLUMN IMAGE GRIDS */
+.hero-grid,
+.between-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--gallery-gap);
   align-items: start;
 }
 
-.hero-grid .image-frame {
+.hero-grid .image-frame,
+.between-grid .image-frame {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #fff;
 }
 
-.hero-grid img {
+.hero-grid img,
+.between-grid img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: contain;
 }
 
-/* ---------- HORIZONTAL IMAGE SCROLL ---------- */
-
+/* HORIZONTAL GALLERIES */
 .horizontal-gallery {
   display: flex;
-  gap: 8px;
+  gap: var(--gallery-gap);
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -210,20 +192,12 @@ main {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: rgba(0,0,0,.2) transparent;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
 }
 
-.horizontal-gallery::-webkit-scrollbar {
-  height: 3px;
-}
-
-.horizontal-gallery::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.horizontal-gallery::-webkit-scrollbar-thumb {
-  background: rgba(0,0,0,.2);
-}
+.horizontal-gallery::-webkit-scrollbar { height: 3px; }
+.horizontal-gallery::-webkit-scrollbar-track { background: transparent; }
+.horizontal-gallery::-webkit-scrollbar-thumb { background: rgba(0,0,0,.2); }
 
 .horizontal-gallery .gallery-item {
   flex: 0 0 72%;
@@ -232,16 +206,12 @@ main {
 }
 
 .horizontal-gallery .gallery-item img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
 }
 
-/* ---------- VERTICAL 4:5 SCROLLING GALLERY ---------- */
-
-.portrait-gallery .gallery-item {
-  flex-basis: 48%;
-}
+.portrait-gallery .gallery-item { flex-basis: 48%; }
 
 .portrait-gallery .gallery-item img {
   width: 100%;
@@ -250,13 +220,12 @@ main {
   background: #fff;
 }
 
-/* ---------- BOOK SLIDESHOW ---------- */
-
+/* BOOK SLIDESHOW */
 .book-gallery {
-  width: 100%;
   position: relative;
+  width: 100%;
   overflow: hidden;
-  margin-top: 24px;
+  margin-top: 8px;
 }
 
 .book-slides {
@@ -266,17 +235,17 @@ main {
 }
 
 .book-slides img {
-  width: 100%;
-  flex: 0 0 100%;
-  height: auto;
   display: block;
+  width: 100%;
+  height: auto;
+  flex: 0 0 100%;
 }
 
 .book-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 14px;
+  margin-top: 5px;
 }
 
 .book-counter {
@@ -288,33 +257,28 @@ main {
 
 .book-arrows {
   display: flex;
-  gap: 18px;
+  align-items: center;
+  gap: 14px;
 }
 
 .book-arrows button {
-  border: none;
+  border: 0;
   background: none;
   font-family: 'Inter', sans-serif;
-  font-size: 17px;
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
   color: var(--ink);
   cursor: pointer;
-  transition: color .2s;
-  padding: 4px;
+  padding: 5px 0 5px 8px;
+  transition: color .2s ease;
 }
 
-.book-arrows button:hover {
-  color: var(--accent);
-}
+.book-arrows button:hover { color: var(--accent); }
 
-/* ---------- VIDEO GALLERY ---------- */
-
-.video-gallery {
-  margin-top: 28px;
-}
-
-.video-gallery .gallery-item {
-  flex-basis: 72%;
-}
+/* VIDEO GALLERY */
+.video-gallery { margin-top: 10px; }
+.video-gallery .gallery-item { flex-basis: 72%; }
 
 .video-link {
   display: block;
@@ -325,9 +289,9 @@ main {
 }
 
 .video-link img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
   transition: transform .7s ease, filter .5s ease;
 }
 
@@ -369,29 +333,20 @@ main {
   transform: scale(1.08);
 }
 
-/* ---------- BETWEEN SAND AND SEA ---------- */
-
-.between-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+/* THE WALK THRU */
+#the-walk-thru .project-media {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-.between-grid .image-frame {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: #fff;
-}
-
-.between-grid img {
-  width: 100%;
-  height: 100%;
+#the-walk-thru .project-media img {
   display: block;
+  width: 65%;
+  max-width: 460px;
+  height: auto;
   object-fit: contain;
 }
-
-/* ---------- THE WALK THRU ---------- */
 
 .walkthru-link {
   display: inline-block;
@@ -403,7 +358,7 @@ main {
   text-decoration: none;
   border-bottom: 1px solid rgba(0,0,0,.3);
   padding-bottom: 7px;
-  transition: .3s;
+  transition: color .3s ease, border-color .3s ease;
 }
 
 .walkthru-link:hover {
@@ -411,8 +366,7 @@ main {
   border-color: var(--accent);
 }
 
-/* ---------- FOOTER ---------- */
-
+/* FOOTER */
 footer {
   margin-left: var(--sidebar-width);
   padding: 25px 7% 35px;
@@ -422,20 +376,12 @@ footer {
   color: rgba(0,0,0,.4);
 }
 
-/* ---------- TABLET ---------- */
+/* TABLET */
+@media (max-width: 1000px) {
+  :root { --sidebar-width: 190px; }
 
-@media(max-width: 1000px) {
-  :root {
-    --sidebar-width: 190px;
-  }
-
-  .sidebar {
-    padding: 35px 27px;
-  }
-
-  main {
-    padding: 60px 5% 80px;
-  }
+  .sidebar { padding: 35px 27px; }
+  main { padding: 60px 5% 80px; }
 
   .project {
     grid-template-columns: 180px minmax(0, 1fr);
@@ -443,20 +389,15 @@ footer {
     margin-bottom: 160px;
   }
 
-  .project-title {
-    font-size: 36px;
-  }
-
-  footer {
-    padding-left: 5%;
-  }
+  .project-title { font-size: 36px; }
+  footer { padding-left: 5%; }
 }
 
-/* ---------- MOBILE ---------- */
-
-@media(max-width: 700px) {
+/* MOBILE */
+@media (max-width: 700px) {
   :root {
     --sidebar-width: 0px;
+    --gallery-gap: 6px;
   }
 
   .sidebar {
@@ -470,13 +411,8 @@ footer {
     gap: 20px;
   }
 
-  .sidebar-top {
-    gap: 8px;
-  }
-
-  .sidebar-description {
-    font-size: 9px;
-  }
+  .sidebar-top { gap: 8px; }
+  .sidebar-description { font-size: 9px; }
 
   .sidebar-nav {
     flex-direction: row;
@@ -484,79 +420,41 @@ footer {
     margin-top: 5px;
   }
 
-  .sidebar-nav a {
-    font-size: 9px;
-  }
-
-  .sidebar-bottom {
-    display: none;
-  }
+  .sidebar-nav a { font-size: 9px; }
+  .sidebar-bottom { display: none; }
 
   main {
     margin-left: 0;
-    padding: 45px 22px 60px;
+    padding: 35px 22px 60px;
   }
 
   .project {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    margin-bottom: 115px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 95px;
   }
 
-  .project:last-child {
-    margin-bottom: 65px;
+  .project:last-child { margin-bottom: 55px; }
+  .project-info { position: static; }
+  .project-brand { margin-bottom: 8px; font-size: 9px; }
+  .project-title { font-size: 34px; }
+  .project-season { margin-top: 11px; font-size: 9px; }
+
+  .horizontal-gallery .gallery-item { flex-basis: 85%; }
+  .portrait-gallery .gallery-item { flex-basis: 82%; }
+  .video-gallery .gallery-item { flex-basis: 85%; }
+
+  .book-gallery { margin-top: 6px; }
+  .book-controls { margin-top: 4px; }
+  .play-button { width: 46px; height: 46px; }
+
+  #the-walk-thru .project-media img {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
   }
 
-  .project-info {
-    position: static;
-  }
-
-  .project-brand {
-    margin-bottom: 8px;
-    font-size: 9px;
-  }
-
-  .project-title {
-    font-size: 34px;
-  }
-
-  .project-season {
-    margin-top: 11px;
-    font-size: 9px;
-  }
-
-  .hero-grid {
-    gap: 10px;
-  }
-
-  .horizontal-gallery {
-    gap: 12px;
-  }
-
-  .horizontal-gallery .gallery-item {
-    flex-basis: 85%;
-  }
-
-  .portrait-gallery .gallery-item {
-    flex-basis: 82%;
-  }
-
-  .video-gallery .gallery-item {
-    flex-basis: 85%;
-  }
-
-  .between-grid {
-    gap: 10px;
-  }
-
-  .book-gallery {
-    margin-top: 16px;
-  }
-
-  .play-button {
-    width: 46px;
-    height: 46px;
-  }
+  .walkthru-link { margin-top: 18px; }
 
   footer {
     margin-left: 0;
@@ -568,12 +466,8 @@ footer {
 
 <body>
 
-<!-- ---------- SIDEBAR ---------- -->
-
 <aside class="sidebar">
-
   <div class="sidebar-top">
-
     <div class="sidebar-description">
       Visual Creative<br>
       Designer / Art Director
@@ -583,53 +477,35 @@ footer {
       <a href="https://mayaterzi.com/maya">About</a>
       <a href="https://mayaterzi.com/connect">Connect</a>
     </nav>
-
   </div>
 
   <div class="sidebar-bottom">
     Boston / Everywhere<br>
     © Maya Terzi 2026
   </div>
-
 </aside>
-
-
-<!-- ---------- PROJECTS ---------- -->
 
 <main>
 
   <!-- PROJECT 01: AEGEAN SUMMER -->
-
   <section class="project" id="aegean-summer">
-
     <div class="project-info">
-
       <div class="project-brand">Terzi Evi</div>
-
       <h2 class="project-title">Aegean Summer</h2>
-
       <div class="project-season">Fall 2026</div>
-
     </div>
 
     <div class="project-media">
-
       <div class="hero-grid">
-
         <div class="image-frame">
           <img src="aegeanbook.png" alt="Aegean Summer campaign photograph">
         </div>
-
         <div class="image-frame">
           <img src="aegeanbook2.png" alt="Aegean Summer campaign photograph">
         </div>
-
       </div>
 
-      <!-- BOOK ANIMATION -->
-
       <div class="book-gallery" id="bookGallery">
-
         <div class="book-slides" id="bookSlides">
           <img src="aegeancover.png" alt="The Places Between book cover">
           <img src="aegean1.png" alt="The Places Between book interior">
@@ -640,285 +516,160 @@ footer {
         </div>
 
         <div class="book-controls">
-
           <div class="book-counter" id="bookCounter">01 / 06</div>
-
           <div class="book-arrows">
-            <button type="button" id="bookPrev" aria-label="Previous image">←</button>
-            <button type="button" id="bookNext" aria-label="Next image">→</button>
+            <button type="button" id="bookPrev" aria-label="Previous image">Prev</button>
+            <button type="button" id="bookNext" aria-label="Next image">Next</button>
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
 
-
   <!-- PROJECT 02: PRESTON SETTLES BASKETBALL TOURNAMENT -->
-
   <section class="project" id="preston-settles">
-
     <div class="project-info">
-
       <div class="project-brand">Cha$e a bag co.</div>
-
-      <h2 class="project-title">
-        Preston Settles Basketball Tournament
-      </h2>
-
+      <h2 class="project-title">Preston Settles Basketball Tournament</h2>
       <div class="project-season">Summer 2026</div>
-
     </div>
 
     <div class="project-media">
-
       <div class="horizontal-gallery portrait-gallery">
-
         <div class="gallery-item">
           <img src="nobaddays26.jpg" alt="Preston Settles Basketball Tournament campaign">
         </div>
-
         <div class="gallery-item">
           <img src="nobaddays262.jpg" alt="Preston Settles Basketball Tournament campaign">
         </div>
-
         <div class="gallery-item">
           <img src="nobaddays263.jpg" alt="Preston Settles Basketball Tournament campaign">
         </div>
-
       </div>
-
     </div>
-
   </section>
 
-
   <!-- PROJECT 03: PERSONAL PHOTO + VIDEO -->
-
   <section class="project" id="photo-video">
-
     <div class="project-info">
-
       <div class="project-brand">Personal</div>
-
       <h2 class="project-title">Photo & Video</h2>
-
     </div>
 
     <div class="project-media">
 
       <!-- PHOTOGRAPHY SCROLL -->
-
       <div class="horizontal-gallery portrait-gallery">
-
-        <div class="gallery-item">
-          <img src="image15.jpg" alt="Kotor, Montenegro">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image14.jpg" alt="Budva, Montenegro">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image13.jpg" alt="Bodrum, Turkey">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image12.jpg" alt="Kalymnos, Greece">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image11.jpg" alt="Istanbul, Turkey">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image10.jpg" alt="Istanbul, Turkey">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image9.jpg" alt="Istanbul, Turkey">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image8.jpg" alt="Girona, Spain">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image7.jpg" alt="Barcelona, Spain">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image6.jpg" alt="Girona, Spain">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image5.jpg" alt="Copenhagen, Denmark">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image4.jpg" alt="San Antonio, Texas">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image3.jpg" alt="Austin, Texas">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image2.jpg" alt="Austin, Texas">
-        </div>
-
-        <div class="gallery-item">
-          <img src="image1.jpg" alt="New York City">
-        </div>
-
+        <div class="gallery-item"><img src="image15.jpg" alt="Kotor, Montenegro"></div>
+        <div class="gallery-item"><img src="image14.jpg" alt="Budva, Montenegro"></div>
+        <div class="gallery-item"><img src="image13.jpg" alt="Bodrum, Turkey"></div>
+        <div class="gallery-item"><img src="image12.jpg" alt="Kalymnos, Greece"></div>
+        <div class="gallery-item"><img src="image11.jpg" alt="Istanbul, Turkey"></div>
+        <div class="gallery-item"><img src="image10.jpg" alt="Istanbul, Turkey"></div>
+        <div class="gallery-item"><img src="image9.jpg" alt="Istanbul, Turkey"></div>
+        <div class="gallery-item"><img src="image8.jpg" alt="Girona, Spain"></div>
+        <div class="gallery-item"><img src="image7.jpg" alt="Barcelona, Spain"></div>
+        <div class="gallery-item"><img src="image6.jpg" alt="Girona, Spain"></div>
+        <div class="gallery-item"><img src="image5.jpg" alt="Copenhagen, Denmark"></div>
+        <div class="gallery-item"><img src="image4.jpg" alt="San Antonio, Texas"></div>
+        <div class="gallery-item"><img src="image3.jpg" alt="Austin, Texas"></div>
+        <div class="gallery-item"><img src="image2.jpg" alt="Austin, Texas"></div>
+        <div class="gallery-item"><img src="image1.jpg" alt="New York City"></div>
       </div>
 
-
       <!-- VIDEO SCROLL -->
-
       <div class="horizontal-gallery video-gallery">
 
         <div class="gallery-item">
           <a class="video-link" href="https://youtu.be/02kYL6sQltE" target="_blank" rel="noopener noreferrer">
-
             <img src="preview5.jpg" alt="Terzi, Poetic Documentary">
-
             <div class="video-overlay">
               <div class="play-button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
-
           </a>
         </div>
-
 
         <div class="gallery-item">
           <a class="video-link" href="https://youtu.be/QL2p5QIvASk" target="_blank" rel="noopener noreferrer">
-
             <img src="preview4.jpg" alt="Rematea UGC Advertisement">
-
             <div class="video-overlay">
               <div class="play-button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
-
           </a>
         </div>
+
         <div class="gallery-item">
           <a class="video-link" href="https://www.instagram.com/p/Dehvt9zvR3W/" target="_blank" rel="noopener noreferrer">
-
             <img src="preview3.jpg" alt="Shot on DJI Osmo">
-
             <div class="video-overlay">
               <div class="play-button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
-
           </a>
         </div>
 
         <div class="gallery-item">
           <a class="video-link" href="https://www.instagram.com/reel/Ddg55C6Bs5B/" target="_blank" rel="noopener noreferrer">
-
             <img src="preview2.jpg" alt="Aegean Summer film">
-
             <div class="video-overlay">
               <div class="play-button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
-
           </a>
         </div>
 
         <div class="gallery-item">
           <a class="video-link" href="https://www.instagram.com/reel/DZz_wZghy17/" target="_blank" rel="noopener noreferrer">
-
             <img src="preview1.jpg" alt="The Beauty of Static Shots, Istanbul">
-
             <div class="video-overlay">
               <div class="play-button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
-
           </a>
         </div>
 
       </div>
-
     </div>
-
   </section>
 
-
   <!-- PROJECT 04: BETWEEN SAND AND SEA -->
-
   <section class="project" id="between-sand-and-sea">
-
     <div class="project-info">
-
       <div class="project-brand">Terzi Evi</div>
-
       <h2 class="project-title">Between Sand and Sea</h2>
-
       <div class="project-season">Summer 2026</div>
-
       <div class="project-season">Photographer Sebastian Gaines</div>
-
     </div>
 
     <div class="project-media">
-
       <div class="between-grid">
-
         <div class="image-frame">
           <img src="between1.png" alt="Between Sand and Sea campaign photograph">
         </div>
-
         <div class="image-frame">
           <img src="between2.png" alt="Between Sand and Sea campaign photograph">
         </div>
-
         <div class="image-frame">
           <img src="between3.png" alt="Between Sand and Sea campaign photograph">
         </div>
-
         <div class="image-frame">
           <img src="between4.png" alt="Between Sand and Sea campaign photograph">
         </div>
-
       </div>
-
     </div>
-
   </section>
 
-
   <!-- PROJECT 05: THE WALK THRU -->
-
   <section class="project" id="the-walk-thru">
-
     <div class="project-info">
-
       <div class="project-brand">The Walk Thru</div>
-
       <h2 class="project-title">
         <a href="https://thewalkthru.blog/" target="_blank" rel="noopener noreferrer">
           Where fashion strides forward;
@@ -929,27 +680,22 @@ footer {
          href="https://thewalkthru.blog/"
          target="_blank"
          rel="noopener noreferrer">
-        Read The Walk Thru ↗
+        Read The Walk Thru
       </a>
-
     </div>
 
     <div class="project-media">
-     <img src="walkthru.png" alt="The Walk Thru">
+      <img src="walkthru.png" alt="The Walk Thru">
     </div>
-
   </section>
 
 </main>
-
 
 <footer>
   © Maya Terzi 2026
 </footer>
 
-
-<!-- ---------- BOOK SLIDESHOW SCRIPT ---------- -->
-
+<!-- BOOK SLIDESHOW SCRIPT -->
 <script>
 const bookSlides = document.getElementById('bookSlides');
 const bookCounter = document.getElementById('bookCounter');
@@ -997,3 +743,4 @@ restartSlideshow();
 </script>
 
 </body>
+</html>
