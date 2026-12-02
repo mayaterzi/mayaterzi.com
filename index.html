@@ -20,7 +20,7 @@
   --ink: #0e0e0e;
   --accent: #e67d43;
   --sidebar-width: 230px;
-  --gallery-gap: 5px;
+  --gallery-gap: 1px;
 }
 
 html {
@@ -189,7 +189,7 @@ main {
 /* HORIZONTAL GALLERIES */
 .horizontal-gallery {
   display: flex;
-  gap: 2px;
+  gap: 1px;
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -215,7 +215,7 @@ main {
 }
 
 .horizontal-gallery .gallery-item {
-  flex: 0 0 72%;
+  flex: 0 0 76%;
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -227,22 +227,23 @@ main {
 }
 
 .portrait-gallery .gallery-item {
-  flex-basis: 48%;
+  flex-basis: 58%;
 }
 
 .portrait-gallery .gallery-item img {
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: contain;
+  object-fit: cover;
   background: #fff;
 }
 
 /* BOOK SLIDESHOW */
 .book-gallery {
   position: relative;
-  width: 100%;
+  width: 82%;
   overflow: hidden;
   margin-top: 7px;
+  margin-left: 0;
 }
 
 .book-slides {
@@ -511,20 +512,21 @@ footer {
   }
 
   .horizontal-gallery .gallery-item {
-    flex-basis: 85%;
-  }
+  flex-basis: 88%;
+}
 
-  .portrait-gallery .gallery-item {
-    flex-basis: 82%;
-  }
+.portrait-gallery .gallery-item {
+  flex-basis: 78%;
+}
 
-  .video-gallery .gallery-item {
-    flex-basis: 85%;
-  }
+.video-gallery .gallery-item {
+  flex-basis: 88%;
+}
 
-  .book-gallery {
-    margin-top: 6px;
-  }
+.book-gallery {
+  width: 90%;
+  margin-top: 6px;
+}
 
   .book-controls {
     margin-top: 4px;
