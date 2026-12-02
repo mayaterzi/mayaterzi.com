@@ -96,6 +96,14 @@ body {
   color: rgba(0,0,0,.45);
 }
 
+/* Reduce The Walk Thru hero image size */
+#the-walk-thru .project-media img {
+  width: 60%;
+  max-width: 520px;
+  height: auto;
+  object-fit: contain;
+}
+  
 /* ---------- MAIN CONTENT ---------- */
 
 main {
@@ -171,7 +179,7 @@ main {
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 6px;
   align-items: start;
 }
 
@@ -193,7 +201,7 @@ main {
 
 .horizontal-gallery {
   display: flex;
-  gap: 16px;
+  gap: 8px;
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -202,7 +210,7 @@ main {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: rgba(0,0,0,.2) transparent;
-  padding-bottom: 12px;
+  padding-bottom: 8px;
 }
 
 .horizontal-gallery::-webkit-scrollbar {
@@ -366,7 +374,7 @@ main {
 .between-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 6px;
 }
 
 .between-grid .image-frame {
