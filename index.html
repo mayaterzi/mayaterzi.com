@@ -358,6 +358,22 @@ main {
   transform: scale(1.08);
 }
 
+/* MANEJAH PR 9:16 VIDEO GALLERY */
+.portrait-video-gallery .gallery-item {
+  flex: 0 0 38%;
+}
+
+.portrait-video-gallery .video-link {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+}
+
+.portrait-video-gallery .video-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+  
 /* LOVE; UNITY VIDEO ALIGNMENT */
 #love-unity .video-gallery {
   margin-left: 0;
@@ -523,6 +539,10 @@ footer {
   flex-basis: 88%;
 }
 
+.portrait-video-gallery .gallery-item {
+  flex-basis: 72%;
+}
+
 .book-gallery {
   width: 90%;
   margin-top: 6px;
@@ -639,6 +659,66 @@ footer {
         </div>
       </div>
     </div>
+  </section>
+
+ <!-- Manejah PR -->
+  <section class="project" id="mpr">
+    <div class="project-info">
+      <div class="project-brand">Manejah PR</div>
+      <h2 class="project-title">Client Work</h2>
+      <div class="project-season">Content Creator / Social Media Manager</div>
+    </div>
+
+    <div class="project-media">
+
+      <!-- PHOTOGRAPHY SCROLL -->
+      <div class="horizontal-gallery portrait-gallery">
+        <div class="gallery-item"><img src="mpr1.jpg" alt="MPR"></div>
+        <div class="gallery-item"><img src="mpr2.jpg" alt="MPR"></div>
+        <div class="gallery-item"><img src="mpr3.jpg" alt="MPR"></div>
+        <div class="gallery-item"><img src="mpr4.jpg" alt="MPR"></div>
+        <div class="gallery-item"><img src="mpr5.jpg" alt="MPR"></div>
+        <div class="gallery-item"><img src="mpr6.jpg" alt="MPR"></div>
+        <div class="gallery-item"><img src="mpr7.jpg" alt="MPR"></div>
+      </div>
+
+<!-- VIDEO SCROLL -->
+<div class="horizontal-gallery video-gallery portrait-video-gallery">
+
+  <div class="gallery-item">
+    <a class="video-link" href="https://www.instagram.com/reel/DdbSISctMOE/?hl=en" target="_blank" rel="noopener noreferrer">
+      <img src="mprvideo.jpg" alt="R + Co">
+      <div class="video-overlay">
+        <div class="play-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="gallery-item">
+    <a class="video-link" href="https://www.instagram.com/reel/Dey2Rn8NxH9/?hl=en" target="_blank" rel="noopener noreferrer">
+      <img src="mprvideo2.jpg" alt="R + Co">
+      <div class="video-overlay">
+        <div class="play-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="gallery-item">
+    <a class="video-link" href="https://www.instagram.com/reel/DfzW9hbtYjD/?hl=en" target="_blank" rel="noopener noreferrer">
+      <img src="mprvideo3.jpg" alt="R + Co">
+      <div class="video-overlay">
+        <div class="play-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </a>
+  </div>
+
+</div>
   </section>
 
   <!-- PROJECT 03: PERSONAL PHOTO + VIDEO -->
