@@ -557,26 +557,26 @@ footer {
   }
 }
 
-.portrait-video-gallery .gallery-item.landscape-item {
-  flex: 0 0 min(85vw, 640px) !important;
-  width: min(85vw, 640px) !important;
-  height: auto !important;
-  aspect-ratio: 16 / 9 !important;
-  align-self: center;
+.video-gallery .gallery-item.first-video {
+  flex: 0 0 50%;
+  position: relative;
 }
 
-.portrait-video-gallery .landscape-item .video-link {
-  position: relative;
-  display: block;
+.first-video .video-link {
+  position: absolute;
+  inset: 0;
+}
+
+.first-video .video-link img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-.portrait-video-gallery .landscape-item img {
-  width: 100% !important;
-  height: 100% !important;
-  aspect-ratio: auto !important;
-  object-fit: cover;
+@media (max-width: 700px) {
+  .video-gallery .gallery-item.first-video {
+    flex-basis: 62%;
+  }
 }
   
 </style>
@@ -726,7 +726,7 @@ footer {
 <!-- VIDEO SCROLL -->
 <div class="horizontal-gallery video-gallery portrait-video-gallery">
 
-  <div class="gallery-item landscape-item">
+  <div class="gallery-item first-video">
     <a class="video-link" href="https://www.instagram.com/p/DhFtKU9B3JI/" target="_blank" rel="noopener noreferrer">
       <img src="mprvideo4.jpg" alt="Manejah PR video">
       <div class="video-overlay">
@@ -1006,7 +1006,7 @@ footer {
       <!-- VIDEO SCROLL -->
       <div class="horizontal-gallery video-gallery">
         <div class="gallery-item">
-          <a class="video-link" href="https://www.instagram.com/reel/DZz_wZghy17/" target="_blank" rel="noopener noreferrer">
+          <a class="video-link" href="https://www.instagram.com/reel/DOhAET1CZLx/" target="_blank" rel="noopener noreferrer">
             <img src="lovevideo.jpg" alt="Love; Unity Campaign Video">
             <div class="video-overlay">
               <div class="play-button">
