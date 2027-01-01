@@ -213,12 +213,43 @@ nav {
   border-top: 1px solid var(--line);
 }
 
-.tools-list {
-  font-size: 11px;
-  line-height: 2.3;
+.tools-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.tools-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 8px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.tools-grid img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.tools-grid span {
+  font-size: 10px;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: rgba(0,0,0,.6);
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .tools-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* CERTIFICATION */
@@ -437,15 +468,29 @@ nav {
 
   </section>
 
-  <!-- TOOLS -->
+<!-- TOOLS -->
 
-  <section class="tools">
-    <div class="section-label">Tools & Software</div>
+<section class="tools">
+  <div class="section-label">Tools & Software</div>
 
-    <p class="tools-list">
-      Adobe Creative Cloud · Photoshop · Illustrator · InDesign · Lightroom · Adobe Firefly · Figma  · CapCut · Squarespace · Shopify · HTML / CSS · Later · Sprout Social · Meta Business Suite · TikTok Analytics · Google Analytics
-    </p>
-  </section>
+  <ul class="tools-grid">
+    <li><img src="logos/creative-cloud.png" alt=""><span>Creative Cloud</span></li>
+    <li><img src="logos/photoshop.png" alt=""><span>Photoshop</span></li>
+    <li><img src="logos/illustrator.png" alt=""><span>Illustrator</span></li>
+    <li><img src="logos/indesign.png" alt=""><span>InDesign</span></li>
+    <li><img src="logos/lightroom.png" alt=""><span>Lightroom</span></li>
+    <li><img src="logos/firefly.png" alt=""><span>Firefly</span></li>
+    <li><img src="logos/figma.png" alt=""><span>Figma</span></li>
+    <li><img src="logos/capcut.png" alt=""><span>CapCut</span></li>
+    <li><img src="logos/squarespace.png" alt=""><span>Squarespace</span></li>
+    <li><img src="logos/shopify.png" alt=""><span>Shopify</span></li>
+    <li><img src="logos/html.png" alt=""><span>HTML</span></li>
+    <li><img src="logos/css.png" alt=""><span>CSS</span></li>
+    <li><img src="logos/meta.png" alt=""><span>Meta Business Suite</span></li>
+    <li><img src="logos/tiktok.png" alt=""><span>TikTok Analytics</span></li>
+    <li><img src="logos/google-analytics.png" alt=""><span>Google Analytics</span></li>
+  </ul>
+</section>
 
   <!-- LVMH CERTIFICATION -->
 
